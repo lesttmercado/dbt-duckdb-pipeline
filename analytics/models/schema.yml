@@ -1,0 +1,52 @@
+models:
+  - name: job_postings
+    description: Cleaned postings;
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_id
+        description: The scraper's posting id; re-scraped postings repeat it.
+      - name: job_title
+        description: Posting job title as scraped
+      - name: company_name
+        description: Posting employer as scraped
+      - name: job_location
+        description: Posting location as scraped
+      - name: job_via
+        description: Posting platform as scraped
+      - name: job_schedule_type
+        description: Posting schedule type as scraped
+      - name: job_work_from_home
+        description: Posting true when is remote
+      - name: search_date
+        description: Posting scrape day
+      - name: search_term
+        description: Role the scraper searched for
+
+  - name: jobs_per_month
+    description: Monthly posting counts by role.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: Posting month, truncated from searcd_date.
+      - name: role
+        description: Search role (search_term).
+      - name: postings
+        description: Postings count for the role that month.
+  
+  - name: top_locations
+    description: Top 10 locations by posting count.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_location
+        description: Posting location; the grain.
+      - name: postings
+        description: Postings counted for the location.

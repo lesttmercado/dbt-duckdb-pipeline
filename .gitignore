@@ -13,3 +13,6 @@ wheels/
 data/
 *.duckdb
 logs/
+
+# dbt user files
+.user.yml
